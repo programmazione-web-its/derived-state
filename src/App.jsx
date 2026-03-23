@@ -70,10 +70,6 @@ function App() {
               <li>
                 <code>resultsCount</code> → numero di prodotti trovati
               </li>
-              <li>
-                <code>totalResultsPrice</code> → somma dei prezzi dei prodotti
-                filtrati
-              </li>
             </ul>
           </div>
           👉 Inserire qui i componenti per l'esercizio 2 👈
