@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  width: 100%;
+}
+@utility btn {
+  background-color: theme(colors.blue.500);
+  color: theme(colors.white);
+  font-weight: theme(fontWeight.semibold);
+  padding: theme(spacing.1) theme(spacing.4);
+  border-radius: theme(borderRadius.lg);
+  transition: background-color 150ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: theme(colors.blue.600);
+  }
+
+  &:disabled {
+    background-color: theme(colors.gray.300);
+    color: theme(colors.gray.500);
+    cursor: not-allowed;
+  }
+}
