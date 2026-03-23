@@ -87,13 +87,23 @@ function countPassing(arr) {
 
 export default function GradeStats() {
   const [grades, setGrades] = useState([7, 9, 5, 8, 6, 10, 4, 7])
-
+  const [newGrade, setNewGrade] = useState('')
   // TODO: calcola tutti i valori come derived state
-  const media = 0
-  const votoMax = 0
-  const votoMin = 0
-  const sufficienze = 0
-  const insufficienze = 0
+  // const media = 0
+  // const votoMax = 0
+  // const votoMin = 0
+  // const sufficienze = 0
+  // const insufficienze = 0
+  const media = sum(grades) / grades.length
+  const votoMax = maxGrade(grades)
+  const votoMin = minGrade(grades)
+  const sufficienze = countPassing(grades)
+  const insufficienze = countFailing(grades)
+
+  function addNewGrade() {
+    if (!newGrade) return
+    setGrades((prev) => [...prev, parseFloat(newGrade)])
+  }
 
   return (
     <div className=' mt-10 bg-white rounded-2xl shadow-md p-6 space-y-3'>
@@ -119,7 +129,17 @@ export default function GradeStats() {
         <span className='text-red-500 font-semibold'>{insufficienze}</span>
       </div>
       <div className='mt-6 flex items-center gap-3'>
-        👉 Inserire qui input + btn 👈
+        <label className='text-gray-700 font-medium'>
+          <Input
+            label='Aggiungi un nuovo voto'
+            value={newGrade}
+            onChange={(e) => setNewGrade(e.target.value)}
+            placeholder='7'
+          />
+        </label>
+        <Button disabled={!newGrade} onClick={addNewGrade}>
+          Aggiungi
+        </Button>
       </div>
     </div>
   )

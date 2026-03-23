@@ -1,3 +1,6 @@
+import GradeStats from './components/GradeStats'
+import ProductsFilter from './components/ProducstFilter'
+
 const dummyProducts = [
   { id: 1, name: 'Laptop', category: 'elettronica', price: 999 },
   { id: 2, name: 'Scarpe', category: 'abbigliamento', price: 59 },
@@ -41,7 +44,7 @@ function App() {
             </li>
           </ul>
         </div>
-        👉 Inserire qui i componenti per l'esercizio 1 👈
+        <GradeStats />
       </div>
       <div className='bg-gray-200 py-10 my-6 border-y-4 border-green-200'>
         <div className='container lg:grid grid-cols-2 gap-6'>
@@ -70,9 +73,13 @@ function App() {
               <li>
                 <code>resultsCount</code> → numero di prodotti trovati
               </li>
+              <li>
+                <code>totalResultsPrice</code> → somma dei prezzi dei prodotti
+                filtrati
+              </li>
             </ul>
           </div>
-          👉 Inserire qui i componenti per l'esercizio 2 👈
+          <ProductsFilter products={dummyProducts} />
         </div>
       </div>
     </>

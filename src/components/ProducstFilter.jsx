@@ -27,8 +27,8 @@ export default function ProductsFilter({ products }) {
   const [priceMax, setPriceMax] = useState(1000)
 
   // TODO: Deriva i valori dallo stato, usa la funzione filterProducts
-  const filteredProducts = []
-  const resultsCount = null
+  const filteredProducts = filterProducts(products, category, priceMax)
+  const resultsCount = 0
 
   return (
     <div className=' p-6'>
@@ -39,8 +39,8 @@ export default function ProductsFilter({ products }) {
         <div className='flex flex-col gap-1'>
           <label className='text-sm font-medium text-gray-600'>Categoria</label>
           <select
-            value={}
-            onChange={}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
             className='border border-gray-300 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400'
           >
             <option value='tutti'>Tutti</option>
@@ -51,15 +51,15 @@ export default function ProductsFilter({ products }) {
 
         <div className='flex flex-col gap-1'>
           <label className='text-sm font-medium text-gray-600'>
-            Prezzo massimo:
+            Prezzo massimo:{' '}
             <span className='font-bold text-blue-600'>€{priceMax}</span>
           </label>
           <input
             type='range'
             min='0'
             max='1000'
-            value={}
-            onChange={}
+            value={priceMax}
+            onChange={(e) => setPriceMax(Number(e.target.value))}
             className='accent-blue-500'
           />
           <div className='flex justify-between text-xs text-gray-400'>
